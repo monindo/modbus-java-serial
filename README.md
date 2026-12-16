@@ -1,0 +1,97 @@
+# modbus-java-serial
+
+An optional adapter that connects the Monindo Modbus client and server to a serial port of the computer, through
+jSerialComm. It is part of the [Monindo protocol libraries](#monindo-protocol-libraries).
+
+`com.monindo.protocol:modbus-serial-jserialcomm` · Java 21 or later · AGPL-3.0-only · depends on modbus-java-common
+and jSerialComm, which contains native code
+
+**Tested with pseudo terminals, not with serial hardware.**
+
+## Good at
+
+- One class gives the client or the server a serial port, for RTU or ASCII.
+- Three ways to switch the direction of a two-wire RS-485 line: by the hardware, by the driver, or by RTS.
+- After a failure, the client and the server open a new channel. A closed channel is never used again.
+- Failures of the port reach the application as the failures of the client or the server.
+- A separate library: only the applications that need a serial port take the native dependency.
+
+## Good to know
+
+- Version 0.x: the API can change before 1.0.
+- The tests use pseudo terminals. They check neither speed, parity nor timing.
+- jSerialComm runs native code in the Java process. Start Java with `--enable-native-access=ALL-UNNAMED` (class
+  path) to permit it.
+- Flow control is off.
+- A write has no time limit. A driver that does not accept bytes blocks the line until the line is closed.
+
+## Quick start
+
+Build and install the libraries (see [Build](#build)). Then add `com.monindo.protocol:modbus-serial-jserialcomm` and
+`com.monindo.protocol:modbus-client` to your project.
+
+```java
+try (ModbusClient client = ModbusClient.serial(() -> JSerialCommChannel.of("/dev/ttyUSB0"),
+        SerialMode.RTU, SerialSettings.DEFAULT).build()) {
+    client.connect().toCompletableFuture().join();
+    RegisterValues values = client.readHoldingRegisters(new UnitId(1), 0, 10).toCompletableFuture().join();
+}
+```
+
+Continue with [Use a serial port](docs/modbus/use-a-serial-port.md).
+
+## Documentation
+
+| You want to | Read |
+|---|---|
+| Add the adapter and open a port | [Use a serial port](docs/modbus/use-a-serial-port.md) |
+| Look up the class, the modes and the limits | [Adapter reference](docs/modbus/adapter-reference.md) |
+| Check the licence of jSerialComm | [Dependency licences](docs/modbus/dependency-licenses.md) |
+| See every page | [Documentation](docs/README.md) |
+
+## Tested with
+
+The adapter 0.1.0 was tested on 2026-12-16 on macOS, with pseudo terminals and with a port that fails on demand. An
+earlier run also passed on Linux. No serial hardware was tested.
+
+## Build
+
+You need JDK 21 or later and Maven 3.9 or later. Clone the repositories side by side, then install them in this
+order:
+
+```bash
+git clone https://github.com/monindo/modbus-java-common.git
+git clone https://github.com/monindo/modbus-java-serial.git
+cd modbus-java-common && mvn -B install
+cd ../modbus-java-serial && mvn -B install
+```
+
+To use the adapter, also install modbus-java-client or modbus-java-server, after modbus-java-common.
+
+## Security
+
+A serial line has no authentication and no encryption. A person with access to the wires can read and send frames:
+protect the line physically. jSerialComm runs native code in the Java process. Isolate the process, and install the
+fixes of jSerialComm. The project does not claim IEC 62443 compliance or certification.
+
+To report a vulnerability, read [SECURITY.md](SECURITY.md). To report a bug or ask for a feature, read
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Monindo protocol libraries
+
+Monindo publishes open-source Java libraries for building and industrial automation protocols. They share one
+design: Java 21 or later, no third-party runtime dependency in the core libraries, network writes refused by a server
+until the application allows them, and tests against independent third-party implementations.
+
+| Protocol | Shared layer | Client | Server | Other |
+|---|---|---|---|---|
+| BACnet | [bacnet-java-common](https://github.com/monindo/bacnet-java-common) | [bacnet-java-client](https://github.com/monindo/bacnet-java-client) | [bacnet-java-server](https://github.com/monindo/bacnet-java-server) | |
+| EtherNet/IP and CIP | [ethip-java-common](https://github.com/monindo/ethip-java-common) | [ethip-java-client](https://github.com/monindo/ethip-java-client) | [ethip-java-server](https://github.com/monindo/ethip-java-server) | |
+| Modbus | [modbus-java-common](https://github.com/monindo/modbus-java-common) | [modbus-java-client](https://github.com/monindo/modbus-java-client) | [modbus-java-server](https://github.com/monindo/modbus-java-server) | [modbus-java-serial](https://github.com/monindo/modbus-java-serial) (serial ports) |
+
+## Licence
+
+AGPL-3.0-only. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+MODBUS is a registered trademark of Schneider Electric USA, Inc., used under licence by the Modbus Organization, Inc.
+This project is not affiliated with or endorsed by them.

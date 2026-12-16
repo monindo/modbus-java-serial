@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs + FindSecBugs exclusions. Every entry names its classes and bug pattern and says why it is safe.
+  Adding, widening or removing an entry is an approval gate (see AGENTS.md). There is none.
+-->
+<FindBugsFilter>
+</FindBugsFilter>

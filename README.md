@@ -25,10 +25,30 @@ and jSerialComm, which contains native code
 - Flow control is off.
 - A write has no time limit. A driver that does not accept bytes blocks the line until the line is closed.
 
+## Add the dependency
+
+Maven Central has the library. Add it to the `pom.xml` of your project:
+
+```xml
+<dependency>
+    <groupId>com.monindo.protocol</groupId>
+    <artifactId>modbus-serial-jserialcomm</artifactId>
+    <version>0.1.1</version>
+</dependency>
+```
+
+With Gradle:
+
+```kotlin
+implementation("com.monindo.protocol:modbus-serial-jserialcomm:0.1.1")
+```
+
+The adapter brings modbus-common and jSerialComm with it. Add modbus-client or modbus-server too.
+
 ## Quick start
 
-Build and install the libraries (see [Build](#build)). Then add `com.monindo.protocol:modbus-serial-jserialcomm` and
-`com.monindo.protocol:modbus-client` to your project.
+Add the adapter (see [Add the dependency](#add-the-dependency)) and `com.monindo.protocol:modbus-client` to your
+project.
 
 ```java
 try (ModbusClient client = ModbusClient.serial(() -> JSerialCommChannel.of("/dev/ttyUSB0"),
@@ -56,8 +76,8 @@ earlier run also passed on Linux. No serial hardware was tested.
 
 ## Build
 
-You need JDK 21 or later and Maven 3.9 or later. Clone the repositories side by side, then install them in this
-order:
+To build the library from the sources, you need JDK 21 or later and Maven 3.9 or later. Clone the repositories side
+by side, then install them in this order:
 
 ```bash
 git clone https://github.com/monindo/modbus-java-common.git

@@ -10,7 +10,7 @@ This guide shows how to use a serial port of the computer.
 
    ```java
    ModbusClient client = ModbusClient.serial(() -> JSerialCommChannel.of("/dev/ttyUSB0"),
-           SerialMode.RTU, SerialSettings.of(19200, Parity.EVEN)).build();
+           SerialMode.RTU, SerialSettings.of(19200, Parity.EVEN)).anomalyReports(true).build();
    ```
 
 4. For a two-wire RS-485 adapter that does not switch the direction itself, choose a mode:

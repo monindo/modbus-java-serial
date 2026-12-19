@@ -9,8 +9,22 @@ import java.util.Objects;
 import java.util.concurrent.locks.LockSupport;
 
 /**
- * A serial port of this computer. jSerialComm loads a native library: the application accepts that code with this
- * module.
+ * A serial port of this computer, for the Modbus client and server. Give a supplier of channels to
+ * {@code ModbusClient.serial} or {@code ModbusServer.serial}:
+ *
+ * {@snippet class=JavadocSnippetsTest region=supplier}
+ *
+ * <p>Creating a channel opens nothing: {@link #open} opens and configures the port. A closed channel cannot be opened
+ * again; the client and the server ask the supplier for a new one. {@link #close()} can come from another thread.
+ *
+ * <h2>Limits</h2>
+ * <ul>
+ *   <li>Flow control is off.</li>
+ *   <li>A write has no time limit: a driver that does not accept bytes blocks the line until the channel closes.</li>
+ *   <li>{@link #drain()} waits at most 10 s for the bytes to leave.</li>
+ * </ul>
+ *
+ * <p>jSerialComm loads a native library, so the application accepts that native code with this module.
  */
 public final class JSerialCommChannel implements SerialChannel {
 
@@ -32,21 +46,24 @@ public final class JSerialCommChannel implements SerialChannel {
     }
 
     /**
-     * Creates a channel. It opens nothing.
+     * Creates a channel for a port whose line switches its direction by itself, or that is full duplex. It opens
+     * nothing.
      *
      * @param portName the system name of the port, such as {@code /dev/ttyUSB0} or {@code COM3}
-     * @return the channel
+     * @return a new channel, not open yet
      */
     public static JSerialCommChannel of(String portName) {
         return of(portName, HalfDuplex.AUTOMATIC);
     }
 
     /**
-     * Creates a channel for a two-wire line.
+     * Creates a channel for a two-wire RS-485 line, with the way that its direction switches. It opens nothing.
      *
-     * @param portName   the system name of the port
-     * @param halfDuplex how the direction is switched
-     * @return the channel
+     * {@snippet class=JavadocSnippetsTest region=half-duplex}
+     *
+     * @param portName   the system name of the port, such as {@code /dev/ttyUSB0} or {@code COM3}
+     * @param halfDuplex how the direction of the line switches
+     * @return a new channel, not open yet
      */
     public static JSerialCommChannel of(String portName, HalfDuplex halfDuplex) {
         return new JSerialCommChannel(portName, halfDuplex, JSerialPort::find, DRAIN_LIMIT);

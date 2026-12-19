@@ -1,5 +1,9 @@
 # modbus-java-serial
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.monindo.protocol/modbus-serial-jserialcomm?label=Maven%20Central)](https://central.sonatype.com/artifact/com.monindo.protocol/modbus-serial-jserialcomm)
+[![Licence](https://img.shields.io/github/license/monindo/modbus-java-serial)](LICENSE)
+[![Java 21](https://img.shields.io/badge/Java-21%2B-orange)](https://openjdk.org/projects/jdk/21/)
+
 An optional adapter that connects the Monindo Modbus client and server to a serial port of the computer, through
 jSerialComm. It is part of the [Monindo protocol libraries](#monindo-protocol-libraries).
 
@@ -33,14 +37,14 @@ Maven Central has the library. Add it to the `pom.xml` of your project:
 <dependency>
     <groupId>com.monindo.protocol</groupId>
     <artifactId>modbus-serial-jserialcomm</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
 </dependency>
 ```
 
 With Gradle:
 
 ```kotlin
-implementation("com.monindo.protocol:modbus-serial-jserialcomm:0.1.1")
+implementation("com.monindo.protocol:modbus-serial-jserialcomm:0.1.2")
 ```
 
 The adapter brings modbus-common and jSerialComm with it. Add modbus-client or modbus-server too.
@@ -52,7 +56,7 @@ project.
 
 ```java
 try (ModbusClient client = ModbusClient.serial(() -> JSerialCommChannel.of("/dev/ttyUSB0"),
-        SerialMode.RTU, SerialSettings.DEFAULT).build()) {
+        SerialMode.RTU, SerialSettings.DEFAULT).anomalyReports(true).build()) {
     client.connect().toCompletableFuture().join();
     RegisterValues values = client.readHoldingRegisters(new UnitId(1), 0, 10).toCompletableFuture().join();
 }
@@ -68,6 +72,7 @@ Continue with [Use a serial port](docs/modbus/use-a-serial-port.md).
 | Look up the class, the modes and the limits | [Adapter reference](docs/modbus/adapter-reference.md) |
 | Check the licence of jSerialComm | [Dependency licences](docs/modbus/dependency-licenses.md) |
 | See every page | [Documentation](docs/README.md) |
+| See what changed in each version | [Changelog](CHANGELOG.md) |
 
 ## Tested with
 

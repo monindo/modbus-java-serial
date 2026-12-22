@@ -3,6 +3,15 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.1.3 - 2026-12-22
+
+- No change to the code of the adapter.
+- The adapter depends on modbus-common 0.1.3 now. jSerialComm stays at 2.11.4.
+- The adapter is now published in the Maven repository https://maven.monindo.com. Add this repository to your build.
+- Links in the API documentation to the types of modbus-common go to https://maven.monindo.com.
+- The README links to the API documentation and the SBOM, and tells how to verify a file.
+- The README announces a commercial licence, available from February 2027. This release is under AGPL-3.0-only.
+
 ## 0.1.2 - 2026-12-19
 
 - No change to the behaviour of the adapter. Only the documentation comments of its code changed.

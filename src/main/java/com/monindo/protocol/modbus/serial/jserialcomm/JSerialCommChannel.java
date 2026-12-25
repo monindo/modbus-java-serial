@@ -6,6 +6,7 @@ import com.monindo.protocol.modbus.serial.SerialSettings;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.LockSupport;
 
 /**
@@ -21,13 +22,15 @@ import java.util.concurrent.locks.LockSupport;
  * <ul>
  *   <li>Flow control is off.</li>
  *   <li>A write has no time limit: a driver that does not accept bytes blocks the line until the channel closes.</li>
- *   <li>{@link #drain()} waits at most 10 s for the bytes to leave.</li>
+ *   <li>{@link #drain()} waits for the bytes to leave: at most the time that they take at the speed of the line, plus
+ *       10 s.</li>
  * </ul>
  *
  * <p>jSerialComm loads a native library, so the application accepts that native code with this module.
  */
 public final class JSerialCommChannel implements SerialChannel {
 
+    /** What a drain can take on top of the time of the bytes on the line. */
     private static final Duration DRAIN_LIMIT = Duration.ofSeconds(10);
 
     private final String portName;
@@ -37,6 +40,9 @@ public final class JSerialCommChannel implements SerialChannel {
     private volatile Port port;
     private volatile boolean closed;
     private volatile int readTimeout = -1;
+    private volatile long characterNanos;
+    /** Bytes written since the last drain. */
+    private final AtomicInteger undrained = new AtomicInteger();
 
     JSerialCommChannel(String portName, HalfDuplex halfDuplex, Port.Source source, Duration drainLimit) {
         this.portName = Objects.requireNonNull(portName, "portName");
@@ -87,6 +93,8 @@ public final class JSerialCommChannel implements SerialChannel {
             throw new IOException("cannot open the serial port, system error " + opened.lastError());
         }
         readTimeout = -1;
+        characterNanos = settings.characterTime().toNanos();
+        undrained.set(0);
         port = opened;
         if (halfDuplex == HalfDuplex.RTS) {
             opened.rts(false);
@@ -122,19 +130,21 @@ public final class JSerialCommChannel implements SerialChannel {
                 throw new IOException("serial write failed, system error " + current.lastError());
             }
             sent += count;
+            undrained.addAndGet(count);
         }
     }
 
     @Override
     public void drain() throws IOException {
         Port current = opened();
-        long end = System.nanoTime() + drainLimit.toNanos();
+        long end = System.nanoTime() + drainLimit.toNanos() + undrained.get() * characterNanos;
         while (current.awaitingWrite() > 0) {
             if (System.nanoTime() > end) {
                 throw new IOException("the output did not drain");
             }
             LockSupport.parkNanos(200_000);
         }
+        undrained.set(0);
     }
 
     @Override

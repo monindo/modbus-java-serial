@@ -16,13 +16,13 @@ class DocsConsistencyTest {
             "LICENSE",
             "docs/README.md",
             "internal/README.md",
-            "docs/modbus/dependency-licenses.md",
+            "docs/reference/dependency-licenses.md",
             "internal/modbus/knowledge-base-consumption.md",
             "internal/security/SECURITY_REQUIREMENTS.md",
             "internal/security/THREAT_MODEL.md",
             "internal/security/SECURITY_TEST_RESULTS.md",
-            "docs/modbus/adapter-reference.md",
-            "docs/modbus/use-a-serial-port.md");
+            "docs/reference/adapter.md",
+            "docs/how-to/use-a-serial-port.md");
 
     @Test
     void mandatoryDocumentsExistAndAreIndexed() throws IOException {

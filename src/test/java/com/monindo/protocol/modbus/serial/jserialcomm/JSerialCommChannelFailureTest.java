@@ -174,6 +174,28 @@ class JSerialCommChannelFailureTest {
         assertThatIOException().isThrownBy(channel::drain).withMessageContaining("did not drain");
     }
 
+    /** 256 bytes take about 26 s at 110 bit/s: the limit follows the bytes and the speed. */
+    @Test
+    void theDrainLimitFollowsTheSpeedOfTheLine() throws IOException {
+        JSerialCommChannel channel = channel(HalfDuplex.AUTOMATIC, Duration.ofMillis(50));
+        channel.open(new SerialSettings(110, 8, Parity.EVEN, 1));
+        channel.write(new byte[5]);
+        port.drainPolls = Integer.MAX_VALUE;
+        for (int millis : new int[] {500, 0}) {
+            long start = System.nanoTime();
+            if (millis == 0) {
+                // The bytes of a drain that ended do not count for the next one.
+                port.drainPolls = 0;
+                channel.drain();
+                port.drainPolls = Integer.MAX_VALUE;
+                start = System.nanoTime();
+            }
+            assertThatIOException().isThrownBy(channel::drain);
+            assertThat(Duration.ofNanos(System.nanoTime() - start)).isBetween(Duration.ofMillis(millis + 45),
+                    Duration.ofMillis(millis + 450));
+        }
+    }
+
     @Test
     void theDiscardEndsAlsoWhenThePortGivesNothing() throws IOException {
         JSerialCommChannel channel = opened(HalfDuplex.AUTOMATIC);

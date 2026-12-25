@@ -3,6 +3,14 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.2.0 - 2026-12-25
+
+- Correction: after a write, `drain()` waits for the bytes to leave. Its limit is now the time of the bytes on the line
+  plus 10 seconds. Before, it was 10 seconds, which is too short for a long frame on a slow line.
+- The adapter now brings modbus-common 0.2.0, which permits 110 bit/s. Its
+  [release notes](https://github.com/monindo/modbus-java-common/releases/tag/v0.2.0) give the changes.
+- Documentation: the pages have a new structure and new addresses. There is a new tutorial for macOS and Linux.
+
 ## 0.1.3 - 2026-12-22
 
 - No change to the code of the adapter.
@@ -10,7 +18,6 @@ GitHub, with how to get the files and how to verify them.
 - The adapter is now published in the Maven repository https://maven.monindo.com. Add this repository to your build.
 - Links in the API documentation to the types of modbus-common go to https://maven.monindo.com.
 - The README links to the API documentation and the SBOM, and tells how to verify a file.
-- The README announces a commercial licence, available from February 2027. This release is under AGPL-3.0-only.
 
 ## 0.1.2 - 2026-12-19
 

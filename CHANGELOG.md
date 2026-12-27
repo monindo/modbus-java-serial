@@ -3,6 +3,12 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.2.1 - 2026-12-27
+
+- The code of the adapter did not change since 0.2.0.
+- The adapter now brings modbus-common 0.2.1, which corrects how an RTU slave reads a line with several slaves. Its
+  [release notes](https://github.com/monindo/modbus-java-common/releases/tag/v0.2.1) give the changes.
+
 ## 0.2.0 - 2026-12-25
 
 - Correction: after a write, `drain()` waits for the bytes to leave. Its limit is now the time of the bytes on the line

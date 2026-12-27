@@ -1,8 +1,8 @@
 # modbus-java-serial
 
 [![Maven](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.monindo.com%2Fcom%2Fmonindo%2Fprotocol%2Fmodbus-serial-jserialcomm%2Fmaven-metadata.xml&label=maven.monindo.com)](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/maven-metadata.xml)
-[![Javadoc](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.monindo.com%2Fcom%2Fmonindo%2Fprotocol%2Fmodbus-serial-jserialcomm%2Fmaven-metadata.xml&label=Javadoc&color=blue)](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.0/javadoc/index.html)
-[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-blue)](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.0/modbus-serial-jserialcomm-0.2.0-cyclonedx.json)
+[![Javadoc](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.monindo.com%2Fcom%2Fmonindo%2Fprotocol%2Fmodbus-serial-jserialcomm%2Fmaven-metadata.xml&label=Javadoc&color=blue)](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.1/javadoc/index.html)
+[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-blue)](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.1/modbus-serial-jserialcomm-0.2.1-cyclonedx.json)
 [![Licence](https://img.shields.io/github/license/monindo/modbus-java-serial)](LICENSE)
 [![Java 21](https://img.shields.io/badge/Java-21%2B-orange)](https://openjdk.org/projects/jdk/21/)
 
@@ -50,7 +50,7 @@ Then add the dependency:
 <dependency>
     <groupId>com.monindo.protocol</groupId>
     <artifactId>modbus-serial-jserialcomm</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
 </dependency>
 ```
 
@@ -63,7 +63,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.monindo.protocol:modbus-serial-jserialcomm:0.2.0")
+    implementation("com.monindo.protocol:modbus-serial-jserialcomm:0.2.1")
 }
 ```
 
@@ -92,7 +92,7 @@ Continue with [Use a serial port](docs/how-to/use-a-serial-port.md).
 | Add the adapter and open a port | [Use a serial port](docs/how-to/use-a-serial-port.md) |
 | Look up the class, the modes and the limits | [Adapter reference](docs/reference/adapter.md) |
 | Check the licence of jSerialComm | [Dependency licences](docs/reference/dependency-licenses.md) |
-| See every public class and method | [Javadoc](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.0/javadoc/index.html) |
+| See every public class and method | [Javadoc](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.1/javadoc/index.html) |
 | See every page | [Documentation](docs/README.md) |
 | See what changed in each version | [Changelog](CHANGELOG.md) |
 
@@ -128,7 +128,7 @@ To report a vulnerability, read [SECURITY.md](SECURITY.md). To report a bug or a
 
 Each release in the Maven repository has an SBOM, in the CycloneDX format. It lists the adapter and its dependencies,
 with their versions and licences. Read the
-[SBOM of the latest release](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.0/modbus-serial-jserialcomm-0.2.0-cyclonedx.json).
+[SBOM of the latest release](https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.1/modbus-serial-jserialcomm-0.2.1-cyclonedx.json).
 
 Monindo signs each file of a release with its release key. The signature of a file is the file with `.asc` added to
 its name, in the same folder. The release key:
@@ -140,11 +140,11 @@ To verify the jar of the latest release, download the jar and its signature, get
 verify the signature:
 
 ```bash
-URL=https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.0
-curl -fsSLO "$URL/modbus-serial-jserialcomm-0.2.0.jar"
-curl -fsSLO "$URL/modbus-serial-jserialcomm-0.2.0.jar.asc"
+URL=https://maven.monindo.com/com/monindo/protocol/modbus-serial-jserialcomm/0.2.1
+curl -fsSLO "$URL/modbus-serial-jserialcomm-0.2.1.jar"
+curl -fsSLO "$URL/modbus-serial-jserialcomm-0.2.1.jar.asc"
 gpg --keyserver hkps://keys.openpgp.org --recv-keys 9B8950E0AE271249B236D7537F608781D4225E28
-gpg --verify modbus-serial-jserialcomm-0.2.0.jar.asc modbus-serial-jserialcomm-0.2.0.jar
+gpg --verify modbus-serial-jserialcomm-0.2.1.jar.asc modbus-serial-jserialcomm-0.2.1.jar
 ```
 
 gpg must print `Good signature from "Monindo <dev@monindo.com>"`. If it warns that the key is not certified, make

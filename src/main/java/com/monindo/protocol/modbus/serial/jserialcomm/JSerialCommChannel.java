@@ -24,11 +24,15 @@ import java.util.concurrent.locks.LockSupport;
  *   <li>A write has no time limit: a driver that does not accept bytes blocks the line until the channel closes.</li>
  *   <li>{@link #drain()} waits for the bytes to leave: at most the time that they take at the speed of the line, plus
  *       10 s.</li>
+ *   <li>{@link #discardInput()} drops at most 64 KiB on each call: a line that never stops cannot hold it.</li>
  * </ul>
  *
  * <p>jSerialComm loads a native library, so the application accepts that native code with this module.
  */
 public final class JSerialCommChannel implements SerialChannel {
+
+    /** The most bytes that one {@link #discardInput} drops. */
+    static final int DISCARD_MAX = 64 * 1024;
 
     /** What a drain can take on top of the time of the bytes on the line. */
     private static final Duration DRAIN_LIMIT = Duration.ofSeconds(10);
@@ -151,10 +155,13 @@ public final class JSerialCommChannel implements SerialChannel {
     public void discardInput() throws IOException {
         Port current = opened();
         byte[] sink = new byte[256];
-        for (int left = current.available(); left > 0; left = current.available()) {
-            if (current.read(sink, Math.min(left, sink.length), 0) <= 0) {
+        int dropped = 0;
+        for (int left = current.available(); left > 0 && dropped < DISCARD_MAX; left = current.available()) {
+            int count = current.read(sink, Math.min(left, sink.length), 0);
+            if (count <= 0) {
                 return;
             }
+            dropped += count;
         }
     }
 

@@ -32,6 +32,9 @@ class JSerialCommChannelFailureTest {
         /** How many times the port still reports bytes that wait to go out. */
         int drainPolls;
         int available;
+        /** Whether bytes still wait after each read. */
+        boolean neverEmpty;
+        int reads;
         final List<String> calls = new ArrayList<>();
 
         @Override
@@ -63,8 +66,11 @@ class JSerialCommChannelFailureTest {
 
         @Override
         public int read(byte[] buffer, int length, int offset) {
-            available = 0;
-            return readResult;
+            reads++;
+            if (!neverEmpty) {
+                available = 0;
+            }
+            return Math.min(readResult, length);
         }
 
         @Override
@@ -206,6 +212,17 @@ class JSerialCommChannelFailureTest {
         port.readResult = 0;
         channel.discardInput();
         assertThat(port.available).isZero();
+    }
+
+    @Test
+    void theDiscardEndsAlsoWhenTheLineNeverStops() throws IOException {
+        JSerialCommChannel channel = opened(HalfDuplex.AUTOMATIC);
+        port.available = 1000;
+        port.readResult = 1000;
+        port.neverEmpty = true;
+        channel.discardInput();
+        // Each read takes 256 bytes at most.
+        assertThat(port.reads).isEqualTo(JSerialCommChannel.DISCARD_MAX / 256);
     }
 
     @Test

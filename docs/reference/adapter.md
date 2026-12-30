@@ -22,4 +22,5 @@ With `RTS`, the switching time depends on the computer. Prefer hardware that swi
 - Flow control is off.
 - A write has no time limit: a driver that does not accept bytes blocks the line until it is closed.
 - Drain waits at most the time of the bytes on the line, plus 10 s.
+- One discard of the input drops at most 64 KiB. Thus a line that does not stop cannot hold the caller.
 - The tests use pseudo terminals. They check neither speed, parity nor timing.

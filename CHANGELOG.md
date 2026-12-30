@@ -3,6 +3,14 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.2.2 - 2026-12-30
+
+- Security: one `discardInput()` of `JSerialCommChannel` now drops at most 64 KiB. Before, a line that did not stop could
+  hold the caller.
+- The adapter now brings modbus-common 0.2.2. Its
+  [release notes](https://github.com/monindo/modbus-java-common/releases/tag/v0.2.2) give the changes.
+- Documentation: the reference page of the adapter gives the limit.
+
 ## 0.2.1 - 2026-12-27
 
 - The code of the adapter did not change since 0.2.0.
